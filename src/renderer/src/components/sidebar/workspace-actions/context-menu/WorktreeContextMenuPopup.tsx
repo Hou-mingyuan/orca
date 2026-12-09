@@ -18,7 +18,6 @@ import { WorktreeStatusMenuItems } from '../../workspace-status/presentation/Wor
 import { WorktreeWslHostStartMenuItem } from '../../workspace-card/host/WorktreeWslHostStartMenuItem'
 import { WorktreeContextMenuOverlays } from './WorktreeContextMenuOverlays'
 import { WorktreeNotificationMuteMenuItem } from './WorktreeNotificationMuteMenuItem'
-import { WslMovedWorkspaceUseHereMenuItem } from '@/components/wsl-move/WslMovedUseHereMenuItem'
 import { WslMoveFolderWorkspaceMenuItem } from '@/components/wsl-move/WslMoveProjectMenuItem'
 import { WorktreeContextMenuDeleteItems } from './WorktreeContextMenuDeleteItems'
 import {
@@ -27,7 +26,6 @@ import {
   WorktreeProjectGroupSubMenu
 } from './WorktreeContextMenuSubMenus'
 import { shouldRevealWorktreeDeveloperMenu } from './worktree-context-menu-policy'
-import { HideDefaultBranchMenuItem } from '../../workspace-visibility/HideDefaultBranchMenuItem'
 import { WorktreeHandToBotMenuItem } from '@/components/bots/hand-to-bot/WorktreeHandToBotMenuItem'
 import {
   shouldShowWorktreeContextMenuDeleteShortcut,
@@ -183,7 +181,6 @@ export function WorktreeContextMenuPopup({
                   ? t('auto.components.sidebar.WorktreeContextMenu.697d0f6e1b', 'Unpin')
                   : t('auto.components.sidebar.WorktreeContextMenu.3baa7d6507', 'Pin')}
               </DropdownMenuItem>
-              <HideDefaultBranchMenuItem worktree={worktree} repo={repo} disabled={isDeleting} />
             </>
           )}
           <WorktreeStatusMenuItems
@@ -210,7 +207,6 @@ export function WorktreeContextMenuPopup({
               {folderWorkspaceId ? (
                 <WslMoveFolderWorkspaceMenuItem folderWorkspaceId={folderWorkspaceId} />
               ) : null}
-              <WslMovedWorkspaceUseHereMenuItem worktree={worktree} />
             </>
           )}
           {isMultiContext && hasAnyContextLineage ? (
