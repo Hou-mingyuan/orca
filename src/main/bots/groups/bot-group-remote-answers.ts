@@ -1,10 +1,10 @@
 import { ZodError } from 'zod'
-import type { BotGroupMessage } from '../../../shared/bots/bot-group'
+import type { BotGroupMessage } from '#shared/bots/groups/bot-group'
 import type { MessageRow } from '../../runtime/orchestration/db/orchestration-records'
-import { botGroupRoomMailAddress } from '../../../shared/bots/groups/bot-group-room-mail'
+import { botGroupRoomMailAddress } from '#shared/bots/groups/bot-group-room-mail'
 import type { BotGroupRuntime } from './bot-group-runtime'
 import { isRemoteAskInFlight } from './bot-group-remote'
-import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
+import { sliceAtCodeUnitLimit } from '#shared/text/surrogate-safe-text-slice'
 
 // How remote members' answers, which come back by mail, reach their posts and the room's readers.
 
@@ -154,7 +154,7 @@ export function collectRemoteAnswers(
     }
   })
   if (read.length > 0) {
-    db.markAsRead(read, { kind: 'orca' })
+    db.inbox.markAsRead(read, { kind: 'orca' })
   }
   return messages.map((message) => updated.get(message.id) ?? message)
 }
@@ -214,7 +214,7 @@ export function remoteRoomMailArrived(groups: BotGroupRuntime, groupId: string):
       return
     }
     if (!db.botGroups.records.botGroupExists(groupId)) {
-      db.markAsRead(
+      db.inbox.markAsRead(
         rows.map((row) => row.id),
         { kind: 'orca' }
       )
@@ -242,7 +242,7 @@ export function remoteRoomMailArrived(groups: BotGroupRuntime, groupId: string):
       }
     }
     if (settled.length > 0) {
-      db.markAsRead(settled, { kind: 'orca' })
+      db.inbox.markAsRead(settled, { kind: 'orca' })
     }
   } catch (error) {
     console.warn('[bot-groups] could not read a remote member answer', error)
